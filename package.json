@@ -1,0 +1,20 @@
+{
+  "name": "mianji-sleep-platform",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.19.0",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"pnpm --filter @mianji/api dev\" \"pnpm --filter @mianji/web dev\"",
+    "build": "pnpm --filter @mianji/web build && pnpm --filter @mianji/api build",
+    "start": "pnpm --filter @mianji/api start",
+    "typecheck": "pnpm --filter @mianji/web typecheck && pnpm --filter @mianji/api typecheck",
+    "test": "pnpm build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
